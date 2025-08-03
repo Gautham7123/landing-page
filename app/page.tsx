@@ -1,103 +1,96 @@
+"use client";
+
+import { useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
+  useEffect(() => {
+    if (typeof window !== "undefined" && !localStorage.getItem("isSignedIn")) {
+      router.push("/signin");
+    }
+  }, [router]);
+  function handleSignOut() {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("isSignedIn");
+    }
+    router.push("/signin");
+  }
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+    <main className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-100 via-purple-200 to-pink-100 text-black">
+      <header className="w-full p-4 flex justify-between items-center border-b bg-white bg-opacity-80 shadow">
+        <h1 className="text-2xl font-bold">Landing Page</h1>
+        <nav aria-label="Main navigation">
+          <ul className="flex space-x-4">
+            <li><Link href="/features" className="hover:underline">Features</Link></li>
+            <li><Link href="/about" className="hover:underline">About</Link></li>
+            <li><Link href="/contact" className="hover:underline">Contact</Link></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section className="flex flex-col items-center text-center px-4 py-16 max-w-2xl bg-white bg-opacity-90 rounded-xl shadow-lg transition-shadow duration-300 hover:shadow-2xl">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+          alt="Accessible web experience"
+          width={800}
+          height={400}
+          className="rounded-lg mb-6 object-cover w-full h-64"
           priority
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+        <h2 className="text-4xl font-extrabold mb-4 text-gray-900 drop-shadow">Welcome to a Clean, Accessible Web Experience</h2>
+        <p className="text-lg mb-6 text-gray-700">This landing page is optimized for accessibility and performance, ensuring everyone can use it effortlessly.</p>
+        <Link href="#get-started" className="bg-gradient-to-r from-black via-gray-800 to-gray-900 text-white px-8 py-3 rounded-full shadow-md hover:scale-105 transition-transform focus:outline-none focus:ring-4 focus:ring-black">Get Started</Link>
+      </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <section id="features" className="w-full px-4 py-16 bg-gray-100">
+        <h3 className="text-3xl font-bold text-center mb-8">Features</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div>
+            <h4 className="text-xl font-semibold">Fast Loading</h4>
+            <p>Optimized images and minimal JS for blazing-fast performance.</p>
+          </div>
+          <div>
+            <h4 className="text-xl font-semibold">Fully Accessible</h4>
+            <p>Keyboard navigation, screen reader friendly, and WCAG compliant.</p>
+          </div>
+          <div>
+            <h4 className="text-xl font-semibold">Responsive Design</h4>
+            <p>Looks great on all devices from mobile to desktop.</p>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      <section id="about" className="w-full px-4 py-16">
+        <h3 className="text-3xl font-bold text-center mb-8">About Us</h3>
+        <p className="max-w-2xl mx-auto text-center">We prioritize building web experiences that are accessible to everyone, regardless of ability or device, ensuring inclusivity and top-notch performance.</p>
+      </section>
+
+      <section id="contact" className="w-full px-4 py-16 bg-gray-100">
+        <h3 className="text-3xl font-bold text-center mb-8">Contact</h3>
+        <form className="max-w-md mx-auto space-y-4 bg-white p-6 rounded-xl shadow-md">
+          <div>
+            <label htmlFor="name" className="block mb-1">Name</label>
+            <input id="name" name="name" type="text" required autoComplete="name" className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-black" />
+          </div>
+          <div>
+            <label htmlFor="email" className="block mb-1">Email</label>
+            <input id="email" name="email" type="email" required autoComplete="email" className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-black" />
+          </div>
+          <div>
+            <label htmlFor="message" className="block mb-1">Message</label>
+            <textarea id="message" name="message" rows={4} required autoComplete="off" className="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-black"></textarea>
+          </div>
+          <button type="submit" className="w-full bg-gradient-to-r from-black via-gray-800 to-gray-900 text-white py-2 rounded shadow hover:scale-105 transition-transform focus:outline-none focus:ring-4 focus:ring-black">Send Message</button>
+        </form>
+      </section>
+
+      <footer className="w-full p-4 text-center border-t">
+        <p>&copy; 2025 MySite. All rights reserved.</p>
+        <button onClick={handleSignOut} className="mt-4 bg-gradient-to-r from-red-600 via-red-400 to-red-700 text-white px-4 py-2 rounded shadow hover:scale-105 transition-transform focus:outline-none focus:ring-4 focus:ring-red-600">Sign Out</button>
       </footer>
-    </div>
+    </main>
   );
 }
